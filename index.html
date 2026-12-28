@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>מצגות</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Assistant:wght@500;700&display=swap">
+<link rel="stylesheet" href="library.css?6b582d66">
+</head>
+<body>
+<header class="wrap"><h1>מצגות</h1><nav aria-label="סינון לפי נושא"><button type="button" aria-pressed="true" data-topic="">הכול</button><button type="button" aria-pressed="false" data-topic="גוף האדם">גוף האדם</button><button type="button" aria-pressed="false" data-topic="חלל">חלל</button><button type="button" aria-pressed="false" data-topic="הוראה">הוראה</button></nav></header>
+<main class="wrap"><ul id="list">
+<li data-topic="גוף האדם"><a href="pita/"><img src="covers/pita.jpg?0d3903e2" alt="" width="960" height="540"><div class="words"><h2>המסע של הפיתה</h2><p>טסים בעקבות פיתה עם פלאפל דרך כל מערכת העיכול.</p><p class="meta">כיתה י · 30 עצירות · מונפשת</p></div></a></li>
+<li data-topic="חלל"><a href="space/"><img src="covers/space.jpg?fcb2b2d6" alt="" width="960" height="540"><div class="words"><h2>חלל: סיפורים מהקצה</h2><p>סיפורים אמיתיים על אנשים, חלליות והמקומות הכי רחוקים שהגענו אליהם.</p><p class="meta">כיתה י · 22 שקופיות</p></div></a></li>
+<li data-topic="גוף האדם"><a href="twins/"><img src="covers/twins.jpg?d1040bbd" alt="" width="960" height="540"><div class="words"><h2>תאומים</h2><p>איך נוצרים תאומים, ומה מיוחד בתאומים זהים.</p><p class="meta">שיעור מדע · 18 שקופיות</p></div></a></li>
+<li data-topic="הוראה"><a href="motivation/"><img src="covers/motivation.jpg?8eb05ebe" alt="" width="960" height="540"><div class="words"><h2>מוטיבציה פנימית</h2><p>איך מעוררים סקרנות ושיתוף פעולה בשיעורי חינוך גופני.</p><p class="meta">סטודנטים להוראה · 27 שקופיות</p></div></a></li>
+</ul></main>
+<footer class="wrap"><p>בזמן המצגת: חץ ימינה או רווח מתקדמים, חץ שמאלה חוזר, F פותח מסך מלא.</p><p><a href="https://moranovich.com/">לאתר הראשי</a></p></footer>
+<script>
+const buttons = document.querySelectorAll('nav button');
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#list li').forEach(l => { l.hidden = b.dataset.topic && l.dataset.topic !== b.dataset.topic; });
+});
+</script>
+</body>
+</html>
